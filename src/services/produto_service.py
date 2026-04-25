@@ -18,9 +18,15 @@ def criar_produto_service(db: Session, nome: str, tipo: str, giro: str):
         raise HTTPException(status_code=400, detail="Giro inválido")
 
     produto_existente = db.query(Produto).filter(Produto.nome == nome).first()
-
     if produto_existente:
         raise HTTPException(status_code=400, detail="Produto já cadastrado")
 
-    # Criar produto
-    return criar_produto(db, nome, tipo, giro)
+    produto = criar_produto(db, nome, tipo, giro)
+
+    return {
+        "status": "sucesso",
+        "dados": {
+            "id": produto.id,
+            "nome": produto.nome
+        }
+    }

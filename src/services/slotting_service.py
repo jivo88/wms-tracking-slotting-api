@@ -11,9 +11,6 @@ def gerar_endereco(zona: str, rua_range, nivel_range):
 
 def sugerir_endereco(produto):
 
-    if not produto:
-        raise ValueError("Produto inválido para slotting")
-
     if produto.tipo == "termolabil":
         endereco = gerar_endereco("2", range(1, 5), range(1, 3))
         return {
