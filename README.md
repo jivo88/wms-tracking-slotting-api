@@ -2,7 +2,8 @@
 
 ## Descrição
 
-API backend desenvolvida para simular operações logísticas de um Centro de Distribuição, inspirada no sistema WMS utilizado no nosso CD. Sua aplicabilidade é voltada ao controle de movimentação interna de mercadorias entre centros de distribuição, considerando o transporte de caixas padrão.
+API backend desenvolvida para simular operações logísticas de um Centro de Distribuição, inspirada no sistema WMS utilizado no CD. Sua aplicabilidade é voltada ao controle de movimentação interna de mercadorias entre centros de distribuição, considerando o transporte de caixas padrão.
+
 Foi implementada uma lógica de sugestão de endereçamento, direcionando produtos de alto giro para áreas próximas à expedição, com o objetivo de agilizar o processo de separação e envio.
 
 O sistema controla o fluxo de produtos desde o recebimento até a expedição, garantindo a rastreabilidade dos lotes e sugerindo automaticamente o endereço de armazenagem com base em regras de negócio.
@@ -114,10 +115,10 @@ Retorna o histórico completo do lote.
 ## Regras de negócio
 
 * Produtos termolábeis são direcionados para área refrigerada
-* Produtos controlados são direcionados para área restrita de controlados
-* Produtos de alto giro são posicionados próximos à expedição, levando em consideração saidas de caixas padrões
+* Produtos controlados são direcionados para área restrita
+* Produtos de alto giro são posicionados próximos à expedição, considerando saídas de caixas padrão
 * Não é permitido expedir um lote sem separação prévia
-* Movimentações seguem ordem lógica do processo logístico
+* Movimentações seguem a ordem lógica do processo logístico
 
 ---
 
@@ -131,6 +132,39 @@ src/
 * models/ → entidades do banco
 * schemas/ → validação de dados
 * database/ → conexão com banco
+
+---
+
+## Testes
+
+Os endpoints podem ser testados através da interface interativa do FastAPI:
+
+http://localhost:8000/docs
+
+Fluxo recomendado para validação:
+
+1. Criar produto
+2. Realizar recebimento
+3. Executar movimentações (armazenagem, separação, expedição)
+4. Consultar rastreabilidade do lote
+
+---
+
+## Exemplo de validação
+
+A API valida automaticamente os dados de entrada.
+
+Exemplo de erro ao enviar um tipo de movimentação inválido:
+
+{
+"detail": "Input should be 'recebimento', 'armazenagem', 'separacao' or 'expedicao'"
+}
+
+---
+
+## Observações
+
+O projeto utiliza validação automática via Pydantic para garantir consistência dos dados e evitar entradas inválidas.
 
 ---
 
@@ -148,7 +182,7 @@ Atender aos requisitos do desafio técnico backend, demonstrando:
 
 ## Diferenciais
 
-* Simulação de fluxo real de um Centro de Distribuição onde não a separação unitaria de produtos
+* Simulação de fluxo real de um Centro de Distribuição sem separação unitária de produtos
 * Implementação de lógica de slotting
 * Rastreabilidade completa de lotes
 * Validação de regras de fluxo logístico
@@ -158,4 +192,4 @@ Atender aos requisitos do desafio técnico backend, demonstrando:
 
 ## Status
 
-Projeto finalizado para avaliação.
+Projeto finalizado para avaliação técnica.
