@@ -11,6 +11,9 @@ GIROS_VALIDOS = ["alto", "medio", "baixo"]
 
 def criar_produto_service(db: Session, nome: str, tipo: str, giro: str):
 
+    tipo = tipo.lower()
+    giro = giro.lower()
+
     if tipo not in TIPOS_VALIDOS:
         raise HTTPException(status_code=400, detail="Tipo de produto inválido")
 
@@ -23,10 +26,4 @@ def criar_produto_service(db: Session, nome: str, tipo: str, giro: str):
 
     produto = criar_produto(db, nome, tipo, giro)
 
-    return {
-        "status": "sucesso",
-        "dados": {
-            "id": produto.id,
-            "nome": produto.nome
-        }
-    }
+    return produto

@@ -6,13 +6,9 @@ from src.models.lote import Lote
 from src.models.movimentacao import Movimentacao
 
 
-TIPOS_VALIDOS = ["recebimento", "armazenagem", "separacao", "expedicao"]
+def movimentar_lote(db: Session, lote_id: int, tipo, endereco: str = None):
 
-
-def movimentar_lote(db: Session, lote_id: int, tipo: str, endereco: str = None):
-
-    if tipo not in TIPOS_VALIDOS:
-        raise HTTPException(status_code=400, detail="Tipo de movimentação inválido")
+    tipo = tipo.value 
 
     lote = db.query(Lote).filter(Lote.id == lote_id).first()
     if not lote:
