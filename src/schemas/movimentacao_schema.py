@@ -1,15 +1,8 @@
 from pydantic import BaseModel
-from enum import Enum
-
-
-class TipoMovimentacao(str, Enum):
-    recebimento = "recebimento"
-    armazenagem = "armazenagem"
-    separacao = "separacao"
-    expedicao = "expedicao"
+from typing import Literal
 
 
 class MovimentacaoCreate(BaseModel):
     lote_id: int
-    tipo: TipoMovimentacao
+    tipo: Literal["recebimento", "armazenagem", "separacao", "expedicao"]
     endereco: str | None = None

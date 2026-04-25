@@ -8,8 +8,8 @@ from src.models.movimentacao import Movimentacao
 
 def movimentar_lote(db: Session, lote_id: int, tipo, endereco: str = None):
 
-    tipo = tipo.value 
-
+    tipo = tipo.lowe()
+    
     lote = db.query(Lote).filter(Lote.id == lote_id).first()
     if not lote:
         raise HTTPException(status_code=404, detail="Lote não encontrado")
